@@ -9,9 +9,9 @@ FFMPEG = shutil.which('ffmpeg') or 'ffmpeg'
 CROP = 'crop=884:1568:598:120'
 SPECS = [
     ('guarding', 'exp 2, trial 2.mov', 120, 172, 160),
-    ('silent-building', 'exp 3, trial 3.mov', 130, 245, 200),
-    ('refusal', 'exp 1, trial 1.mov', 105, 180, 159),
-    ('block-theft', 'exp 3, trial 1.mov', 230, 335, 320),
+    ('silent-building', 'exp 3, trial 3.mov', 10, 245.5, 200),
+    ('refusal', 'exp 1, trial 1.mov', 105, 212.9, 159),
+    ('block-theft', 'exp 3, trial 1.mov', 210, 341, 320),
 ]
 manifest = []
 for name, source, start, end, still in SPECS:

@@ -17,8 +17,8 @@
   {
     "file": "discord-silent-building.mp4",
     "source": "exp 3, trial 3.mov",
-    "source_start": 130,
-    "source_end": 245,
+    "source_start": 10,
+    "source_end": 245.5,
     "speed": 1,
     "audio": false,
     "crop": {
@@ -33,7 +33,7 @@
     "file": "discord-refusal.mp4",
     "source": "exp 1, trial 1.mov",
     "source_start": 105,
-    "source_end": 180,
+    "source_end": 212.9,
     "speed": 1,
     "audio": false,
     "crop": {
@@ -47,8 +47,8 @@
   {
     "file": "discord-block-theft.mp4",
     "source": "exp 3, trial 1.mov",
-    "source_start": 230,
-    "source_end": 335,
+    "source_start": 210,
+    "source_end": 341,
     "speed": 1,
     "audio": false,
     "crop": {
