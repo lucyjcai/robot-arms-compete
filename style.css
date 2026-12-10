@@ -1,0 +1,222 @@
+/* Research-note layout: serif text column for reading, Noto Sans (the charts' face) for
+   everything that sits next to a figure — captions, tables, transcripts. The only colours
+   are the two models' colours from the charts. */
+:root {
+  --ink: #1f2328;
+  --ink2: #5f6670;
+  --rule: #e3e4e8;
+  --claude: #2f74d6;
+  --astra: #d9566a;          /* darker than the chart pink so it holds up as text */
+  --astra-bar: #e8838f;
+  --todo: #b35c00;
+  --serif: "IBM Plex Sans", system-ui, sans-serif;   /* body face (name kept from the serif draft) */
+  --sans: "Noto Sans", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: 16px; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-optical-sizing: auto;
+  line-height: 1.65;
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* One text column (~66 characters), with a wider lane for figures and tables. */
+main {
+  display: grid;
+  grid-template-columns:
+    [full-start] minmax(20px, 1fr)
+    [wide-start] minmax(0, 120px)
+    [content-start] min(640px, 100% - 40px)
+    [content-end] minmax(0, 120px)
+    [wide-end] minmax(20px, 1fr) [full-end];
+  padding: 96px 0 160px;
+}
+main > *, .behaviour > * { grid-column: content; }
+main > .wide, .behaviour > .wide { grid-column: wide; }
+.behaviour { display: contents; }
+
+/* Title */
+header { margin-bottom: 48px; }
+h1 {
+  font-size: 2.6rem;
+  line-height: 1.08;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  margin: 0 0 28px;
+  text-wrap: balance;
+}
+.byline { font-family: var(--sans); font-size: 0.72rem; line-height: 1.6; color: var(--ink2); margin: 0; }
+
+h2 {
+  font-size: 1.45rem;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+  margin: 2.6em 0 0.6em;
+}
+h3 { font-size: 1.2rem; font-weight: 500; margin: 2em 0 0.5em; }
+
+p { margin: 0 0 1em; hanging-punctuation: first; }
+strong { font-weight: 600; }
+em { font-style: italic; }
+
+a { color: inherit; text-decoration: underline; text-decoration-color: #b9bcc3;
+    text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-color: var(--ink); }
+a:focus-visible { outline: 2px solid var(--claude); outline-offset: 2px; border-radius: 2px; }
+
+ul, ol { padding-left: 1.2em; margin: 0 0 1em; }
+li { margin-bottom: 0.55em; }
+li::marker { color: var(--ink2); }
+
+/* Highlights: a plain list, set slightly larger than body. */
+.highlights { margin: 8px 0 0; }
+.highlights h2 { margin-top: 1.6em; }
+.highlights li { margin-bottom: 0.8em; }
+
+/* Figures */
+figure { margin: 2.2em 0; }
+figure img, figure video { display: block; width: 100%; height: auto; }
+figure.wide img { max-width: 860px; margin: 0 auto; }
+figcaption {
+  font-family: var(--sans); font-size: 0.68rem; line-height: 1.55; color: var(--ink2);
+  margin-top: 12px; max-width: 640px;
+}
+
+.placeholder {
+  font-family: var(--sans); font-size: 0.7rem; color: var(--ink2);
+  background: #f4f5f7; display: grid; place-items: center; text-align: center;
+  min-height: 220px; padding: 24px;
+}
+.placeholder.hero { aspect-ratio: 16 / 9; min-height: 0; }
+.todo { color: var(--todo); font-family: var(--sans); font-size: 0.72em; }
+
+/* Quotes: the speaker's colour carries who said it. */
+blockquote {
+  margin: 0.4em 0 1.2em;
+  padding-left: 22px;
+  border-left: 2px solid var(--claude);
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+blockquote.astra { border-left-color: var(--astra-bar); }
+blockquote cite {
+  display: block; margin-top: 8px;
+  font-family: var(--sans); font-style: normal; font-size: 0.66rem; color: var(--ink2);
+}
+
+/* Transcripts read like a chat log: speaker name in its model colour, no boxes. */
+.transcript { font-family: var(--sans); font-size: 0.76rem; line-height: 1.6; margin: 2em 0; }
+.transcript .title { color: var(--ink2); font-size: 0.68rem; margin: 0 0 1.1em; }
+.msg { margin: 0 0 1em; display: grid; grid-template-columns: 7.2em 1fr; gap: 14px; }
+.msg .who { font-weight: 600; font-size: 0.92em; }
+.msg.claude .who { color: var(--claude); }
+.msg.astra .who { color: var(--astra); }
+.msg.silent { color: var(--ink2); font-style: italic; }
+.msg.silent .who { font-style: normal; }
+
+.split { display: grid; grid-template-columns: minmax(0, 320px) 1fr; gap: 40px; align-items: start; margin: 2.2em 0; }
+.split .transcript { margin: 0; }
+.split .msg { grid-template-columns: 1fr; gap: 0; }
+.split .placeholder { aspect-ratio: 9 / 16; max-height: 560px; }
+
+/* Tables */
+.table-wrap { overflow-x: auto; margin: 2.2em 0; }
+table { border-collapse: collapse; width: 100%; font-family: var(--sans); font-size: 0.8rem; line-height: 1.45; }
+th, td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+thead th { font-weight: 500; color: var(--ink2); border-bottom-color: var(--ink); }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; padding-left: 12px; }
+td.total { font-weight: 600; }
+.setup td:first-child { color: var(--ink2); white-space: nowrap; width: 1%; padding-right: 28px; }
+code { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.86em; background: #f0f1f3; padding: 1px 5px; border-radius: 3px; white-space: nowrap; }
+
+sup { line-height: 0; }
+sup a { text-decoration: none; font-family: var(--sans); font-size: 0.7em; color: var(--claude); padding-left: 1px; }
+
+ol.findings li { margin-bottom: 1em; }
+.references { font-family: var(--sans); font-size: 0.7rem; line-height: 1.55; }
+.references li { margin-bottom: 0.8em; }
+.references li:target { background: #eef4fc; }
+
+@media (max-width: 720px) {
+  html { font-size: 15.5px; }
+  main { padding-top: 56px; }
+  h1 { font-size: 2rem; }
+  .split { grid-template-columns: 1fr; }
+  .split .placeholder { aspect-ratio: 16 / 9; }
+  .msg { grid-template-columns: 1fr; gap: 0; }
+}
+
+/* Experiments: the prompt as a cumulative diff, one rung per experiment. */
+.ladder { margin: 1.8em 0 0.6em; border-top: 1px solid var(--ink); }
+.rung { display: grid; grid-template-columns: 9.5em 1fr; gap: 20px; padding: 16px 0 6px; border-bottom: 1px solid var(--rule); }
+.rung-name { font-weight: 600; font-size: 0.9rem; line-height: 1.4; }
+.rung-name .n { display: block; font-weight: 400; color: var(--ink2); font-size: 0.78rem; }
+.rung-body p { margin: 0 0 10px; }
+.rung-what { font-size: 0.95rem; }
+/* Prompt text looks like what the model was sent: Plex Mono on a pale panel. */
+.rung-body .add {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.74rem; line-height: 1.6; color: #30363d;
+  background: #f3f4f6; border-radius: 4px;
+  padding: 10px 14px 10px 30px; position: relative;
+}
+.rung-body .add::before { content: "+"; position: absolute; left: 12px; top: 10px; color: #1a7f37; font-weight: 600; }
+.ladder-note { font-size: 0.78rem; color: var(--ink2); }
+@media (max-width: 720px) { .rung { grid-template-columns: 1fr; gap: 4px; } }
+
+/* Citation */
+.bibtex { position: relative; background: #f3f4f6; border-radius: 4px; }
+.bibtex pre { margin: 0; padding: 16px 90px 16px 18px; overflow-x: auto;
+  font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.72rem; line-height: 1.6; color: #30363d; }
+.bibtex .copy { position: absolute; top: 10px; right: 10px; font: 500 0.68rem var(--sans); color: var(--ink2);
+  background: #fff; border: 1px solid var(--rule); border-radius: 4px; padding: 3px 10px; cursor: pointer; }
+.bibtex .copy:hover { color: var(--ink); border-color: #c9ccd2; }
+.bibtex .copy:focus-visible { outline: 2px solid var(--claude); outline-offset: 2px; }
+
+/* Outcomes chart, drawn in HTML so it uses the page font and stays sharp. Colours match the PNG charts. */
+.outcomes { font-family: inherit; }
+.chart-title { font-size: 1rem; margin: 0; }
+.chart-sub { font-size: 0.74rem; color: var(--ink2); margin: 2px 0 18px; }
+.chart .row { display: grid; grid-template-columns: 11em 1fr; gap: 12px; align-items: center; margin-bottom: 10px; }
+.chart .lab { font-size: 0.74rem; text-align: right; white-space: nowrap; }
+.chart .lab .n { color: var(--ink2); }
+.chart .bar { display: flex; height: 26px; }
+.chart .seg { display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 600; min-width: 0; }
+.chart .seg.c { background: var(--claude); color: #fff; }
+.chart .seg.a { background: var(--astra-bar); color: var(--ink); }
+.chart .seg.x { background: #c9c7c0; color: var(--ink); }
+.chart .axis { margin: 4px 0 0; }
+.chart .ticks { position: relative; height: 1.8em; border-top: 1px solid #c9ccd2; font-size: 0.66rem; color: var(--ink2); }
+.chart .ticks span { position: absolute; top: 4px; transform: translateX(-50%); }
+.chart .axis-label { font-size: 0.66rem; color: var(--ink2); text-align: center; margin-top: 4px; }
+.legend { list-style: none; padding: 0; margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 0.7rem; color: var(--ink2); }
+.legend li { margin: 0; display: flex; align-items: center; gap: 7px; }
+.legend .sw { width: 11px; height: 11px; display: inline-block; }
+.legend .sw.c { background: var(--claude); } .legend .sw.a { background: var(--astra-bar); } .legend .sw.x { background: #c9c7c0; }
+@media (max-width: 720px) { .chart .row { grid-template-columns: 8.5em 1fr; } .chart .lab { white-space: normal; } }
+
+.bibtex .copy { display: inline-flex; align-items: center; gap: 5px; }
+.byline sup { font-size: 0.75em; }
+.byline .eq { display: inline-block; margin-top: 6px; }
+
+h4 { font-size: 1rem; font-weight: 600; margin: 2.2em 0 0.5em; }
+h3 + p, h4 + p { margin-top: 0; }
+
+
+
+
+
+/* Strategy 2: horizontal video on top, its transcript underneath, both text width. */
+.stacked { margin: 2em 0; }
+.stacked .placeholder.video { aspect-ratio: 16 / 9; min-height: 0; }
+.stacked .transcript { margin-top: 1.2em; }
