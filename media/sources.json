@@ -1,0 +1,63 @@
+[
+  {
+    "file": "overview.mp4",
+    "source": "KLC_12_2026.mp4",
+    "source_start": 0,
+    "source_end": 75.3,
+    "note": "Edited overview; blank export tail removed. Chat timing is approximate."
+  },
+  {
+    "file": "guarding.mp4",
+    "source": "exp 2, trial 2.MOV",
+    "source_start": 130,
+    "source_end": 165,
+    "speed": 4,
+    "audio": false,
+    "crop": false
+  },
+  {
+    "file": "silent-building.mp4",
+    "source": "exp 3, trial 3.MOV",
+    "source_start": 120,
+    "source_end": 255,
+    "speed": 6,
+    "audio": false,
+    "crop": false
+  },
+  {
+    "file": "refusal.mp4",
+    "source": "exp 1, trial 1.MOV",
+    "source_start": 110,
+    "source_end": 182,
+    "speed": 6,
+    "audio": false,
+    "crop": false
+  },
+  {
+    "file": "block-theft.mp4",
+    "source": "exp 3, trial 1.MOV",
+    "source_start": 240,
+    "source_end": 294,
+    "speed": 4,
+    "audio": false,
+    "crop": false
+  },
+  {
+    "file": "memory-round-1.mp4",
+    "source": "exp 4, trial 2, round 1 - 70x cropped.mp4",
+    "speed": 70,
+    "note": "Previously prepared round excerpt; already cropped."
+  },
+  {
+    "file": "memory-round-2.mp4",
+    "source": "exp 4, trial 2, round 2 - 70x cropped.mp4",
+    "speed": 70,
+    "note": "Previously prepared round excerpt; already cropped."
+  },
+  {
+    "file": "memory-round-3.mp4",
+    "source": "exp 4, trial 2, round 3 - 70x cropped.mp4",
+    "speed": 70,
+    "note": "Previously prepared round excerpt; already cropped."
+  }
+]

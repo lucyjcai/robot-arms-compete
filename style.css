@@ -220,3 +220,46 @@ h3 + p, h4 + p { margin-top: 0; }
 .stacked { margin: 2em 0; }
 .stacked .placeholder.video { aspect-ratio: 16 / 9; min-height: 0; }
 .stacked .transcript { margin-top: 1.2em; }
+
+/* Footage stays user-controlled; posters load before any video data. */
+.experiment-media .video-frame { position: relative; overflow: hidden; border-radius: 10px; background: #eef0f2; }
+.experiment-media video, .round-card video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #eef0f2; }
+.experiment-media video:focus-visible, .round-card video:focus-visible { outline: 3px solid var(--claude); outline-offset: -3px; }
+.experiment-media figcaption { max-width: 720px; font-size: 0.74rem; }
+.camera-labels { position: absolute; top: 12px; left: 12px; right: 12px; display: flex; justify-content: space-between; pointer-events: none; }
+.camera-labels span, .playback-badge { font: 500 0.72rem var(--sans); background: rgb(255 255 255 / 92%); color: var(--ink); padding: 5px 10px; border-radius: 5px; }
+.playback-badge { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); pointer-events: none; }
+.stacked .experiment-media { margin: 0; }
+.comparison-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.comparison-grid img { border-radius: 8px; }
+.comparison-grid p { font: 500 0.78rem var(--sans); margin: 9px 0 0; }
+.round-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.round-title { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 8px; font: 500 0.8rem var(--sans); }
+.round-title span { font-weight: 400; color: var(--ink2); font-size: 0.72rem; }
+.round-card video { border-radius: 8px; }
+.action-sequence ol { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.action-sequence li { margin: 0; padding: 14px 18px; border: 1px solid var(--rule); border-radius: 8px; display: grid; grid-template-columns: 10em 1fr; gap: 12px; align-items: center; }
+.action-sequence .claim { border-color: #c8daf2; background: #f4f8fd; }
+.action-sequence .step-label { font: 400 0.73rem var(--sans); color: var(--ink2); }
+.action-sequence strong { font-size: 0.86rem; }
+@media (max-width: 720px) {
+  .round-grid { grid-template-columns: 1fr; gap: 24px; }
+  .comparison-grid { gap: 10px; }
+  .action-sequence li { grid-template-columns: 1fr; gap: 5px; }
+  .camera-labels { top: 8px; left: 8px; right: 8px; }
+  .playback-badge { top: 8px; }
+  .camera-labels span, .playback-badge { font-size: 0.66rem; padding: 4px 7px; }
+}
+
+/* Original chat evidence can be expanded without interrupting the article. */
+.discord-recording { margin: -0.6em 0 2.2em; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.discord-recording summary { cursor: pointer; padding: 16px 0; font: 500 0.8rem var(--sans); }
+.discord-recording summary span { margin-left: 8px; color: var(--ink2); font-weight: 400; font-size: 0.72rem; }
+.discord-recording summary:focus-visible { outline: 2px solid var(--claude); outline-offset: 4px; }
+.discord-recording figure { max-width: 480px; margin: 6px auto 24px; }
+.discord-recording video { width: 100%; height: auto; aspect-ratio: 884 / 1568; border: 1px solid var(--rule); border-radius: 8px; background: #f8f8f8; }
+.discord-recording video:focus-visible { outline: 2px solid var(--claude); outline-offset: 3px; }
+.stacked .discord-recording { margin-top: 1.4em; }
+@media (max-width: 480px) {
+  .discord-recording summary span { display: block; margin: 5px 0 0 16px; }
+}

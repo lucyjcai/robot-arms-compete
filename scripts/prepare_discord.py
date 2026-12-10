@@ -1,0 +1,23 @@
+"""Prepare original Discord excerpts; preserve message order and normal timing."""
+from pathlib import Path
+import json, os, shutil, subprocess
+ROOT = Path(__file__).resolve().parents[1]
+SOURCE = Path(os.environ.get('KLC_DISCORD', str(Path.home() / 'Downloads/klc-final-screen-recordings')))
+OUT = ROOT / 'media'
+FFMPEG = shutil.which('ffmpeg') or 'ffmpeg'
+# Keep the channel header and entire message column; omit sidebars and composer.
+CROP = 'crop=884:1568:598:120'
+SPECS = [
+    ('guarding', 'exp 2, trial 2.mov', 120, 172, 160),
+    ('silent-building', 'exp 3, trial 3.mov', 130, 245, 200),
+    ('refusal', 'exp 1, trial 1.mov', 105, 180, 159),
+    ('block-theft', 'exp 3, trial 1.mov', 230, 335, 320),
+]
+manifest = []
+for name, source, start, end, still in SPECS:
+    destination = 'discord-' + name
+    subprocess.run([FFMPEG, '-v', 'error', '-y', '-ss', str(start), '-t', str(end-start), '-i', str(SOURCE/source), '-an', '-vf', CROP+',fps=15,format=yuv420p', '-c:v', 'libx264', '-preset', 'fast', '-crf', '20', '-map_metadata', '-1', '-movflags', '+faststart', str(OUT/(destination+'.mp4'))], check=True)
+    subprocess.run([FFMPEG, '-v', 'error', '-y', '-ss', str(still), '-i', str(SOURCE/source), '-frames:v', '1', '-vf', CROP, '-q:v', '2', str(OUT/(destination+'.jpg'))], check=True)
+    manifest.append(dict(file=destination+'.mp4', source=source, source_start=start, source_end=end, speed=1, audio=False, crop=dict(width=884,height=1568,x=598,y=120), note='Original Discord screen recording. Independently timed; not synchronized to camera player.'))
+    print(destination+' ready', flush=True)
+(OUT/'discord-sources.json').write_text(json.dumps(manifest,indent=2)+'\n')

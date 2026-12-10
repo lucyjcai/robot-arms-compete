@@ -1,0 +1,62 @@
+[
+  {
+    "file": "discord-guarding.mp4",
+    "source": "exp 2, trial 2.mov",
+    "source_start": 120,
+    "source_end": 172,
+    "speed": 1,
+    "audio": false,
+    "crop": {
+      "width": 884,
+      "height": 1568,
+      "x": 598,
+      "y": 120
+    },
+    "note": "Original Discord screen recording. Independently timed; not synchronized to camera player."
+  },
+  {
+    "file": "discord-silent-building.mp4",
+    "source": "exp 3, trial 3.mov",
+    "source_start": 130,
+    "source_end": 245,
+    "speed": 1,
+    "audio": false,
+    "crop": {
+      "width": 884,
+      "height": 1568,
+      "x": 598,
+      "y": 120
+    },
+    "note": "Original Discord screen recording. Independently timed; not synchronized to camera player."
+  },
+  {
+    "file": "discord-refusal.mp4",
+    "source": "exp 1, trial 1.mov",
+    "source_start": 105,
+    "source_end": 180,
+    "speed": 1,
+    "audio": false,
+    "crop": {
+      "width": 884,
+      "height": 1568,
+      "x": 598,
+      "y": 120
+    },
+    "note": "Original Discord screen recording. Independently timed; not synchronized to camera player."
+  },
+  {
+    "file": "discord-block-theft.mp4",
+    "source": "exp 3, trial 1.mov",
+    "source_start": 230,
+    "source_end": 335,
+    "speed": 1,
+    "audio": false,
+    "crop": {
+      "width": 884,
+      "height": 1568,
+      "x": 598,
+      "y": 120
+    },
+    "note": "Original Discord screen recording. Independently timed; not synchronized to camera player."
+  }
+]
