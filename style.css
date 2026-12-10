@@ -257,7 +257,7 @@ h3 + p, h4 + p { margin-top: 0; }
 .discord-recording summary span { margin-left: 8px; color: var(--ink2); font-weight: 400; font-size: 0.72rem; }
 .discord-recording summary:focus-visible { outline: 2px solid var(--claude); outline-offset: 4px; }
 .discord-recording figure { margin: 6px 0 24px; }
-.discord-recording video { width: min(100%, 400px); margin: 0 auto; height: auto; aspect-ratio: 884 / 1568; border: 1px solid var(--rule); border-radius: 8px; background: #f8f8f8; }
+.discord-recording video { width: min(100%, 300px); margin: 0 auto; height: auto; aspect-ratio: 884 / 1568; border: 1px solid var(--rule); border-radius: 8px; background: #f8f8f8; }
 .discord-recording video:focus-visible { outline: 2px solid var(--claude); outline-offset: 3px; }
 .stacked .discord-recording { margin-top: 1.4em; }
 @media (max-width: 480px) {
