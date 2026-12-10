@@ -267,7 +267,7 @@ h3 + p, h4 + p { margin-top: 0; }
 /* A compact camera view with a persistent, readable conversation alongside it. */
 .behaviour > .evidence-pair { grid-column: content; min-width: 0; }
 .evidence-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 20px; align-items: start; margin: 1.8em 0 2.2em; }
-.evidence-pair > .experiment-media { margin: 0; position: sticky; top: 24px; }
+.evidence-pair > .experiment-media { margin: 0; }
 .evidence-pair > .discord-recording { grid-column: 1 / -1; margin: 0; }
 .message-thread { min-width: 0; font: 400 0.84rem/1.55 var(--sans); }
 .chat-heading { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; margin: 0 0 14px; font-size: 0.75rem; font-weight: 600; }
@@ -283,7 +283,6 @@ h3 + p, h4 + p { margin-top: 0; }
 .evidence-pair .camera-labels span, .evidence-pair .playback-badge { font-size: 0.66rem; padding: 4px 7px; }
 @media (max-width: 640px) {
   .evidence-pair { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .evidence-pair > .experiment-media { position: static; }
   .message-thread { font-size: 0.9rem; }
 }
 
