@@ -225,7 +225,7 @@ h3 + p, h4 + p { margin-top: 0; }
 .experiment-media .video-frame { position: relative; overflow: hidden; border-radius: 10px; background: #eef0f2; }
 .experiment-media video, .round-card video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #eef0f2; }
 .experiment-media video:focus-visible, .round-card video:focus-visible { outline: 3px solid var(--claude); outline-offset: -3px; }
-.experiment-media figcaption { max-width: 720px; font-size: 0.74rem; }
+.experiment-media figcaption { max-width: 100%; font-size: 0.78rem; }
 .camera-labels { position: absolute; top: 12px; left: 12px; right: 12px; display: flex; justify-content: space-between; pointer-events: none; }
 .camera-labels span, .playback-badge { font: 500 0.72rem var(--sans); background: rgb(255 255 255 / 92%); color: var(--ink); padding: 5px 10px; border-radius: 5px; }
 .playback-badge { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); pointer-events: none; }
@@ -256,8 +256,8 @@ h3 + p, h4 + p { margin-top: 0; }
 .discord-recording summary { cursor: pointer; padding: 16px 0; font: 500 0.8rem var(--sans); }
 .discord-recording summary span { margin-left: 8px; color: var(--ink2); font-weight: 400; font-size: 0.72rem; }
 .discord-recording summary:focus-visible { outline: 2px solid var(--claude); outline-offset: 4px; }
-.discord-recording figure { max-width: 480px; margin: 6px auto 24px; }
-.discord-recording video { width: 100%; height: auto; aspect-ratio: 884 / 1568; border: 1px solid var(--rule); border-radius: 8px; background: #f8f8f8; }
+.discord-recording figure { margin: 6px 0 24px; }
+.discord-recording video { width: min(100%, 400px); margin: 0 auto; height: auto; aspect-ratio: 884 / 1568; border: 1px solid var(--rule); border-radius: 8px; background: #f8f8f8; }
 .discord-recording video:focus-visible { outline: 2px solid var(--claude); outline-offset: 3px; }
 .stacked .discord-recording { margin-top: 1.4em; }
 @media (max-width: 480px) {
