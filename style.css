@@ -263,3 +263,30 @@ h3 + p, h4 + p { margin-top: 0; }
 @media (max-width: 480px) {
   .discord-recording summary span { display: block; margin: 5px 0 0 16px; }
 }
+
+/* A compact camera view with a persistent, readable conversation alongside it. */
+.behaviour > .evidence-pair { grid-column: wide; }
+.evidence-pair { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 22px 28px; align-items: start; margin: 1.8em 0 2.2em; }
+.evidence-pair > .experiment-media { margin: 0; position: sticky; top: 24px; }
+.evidence-pair > .discord-recording { grid-column: 1 / -1; margin: 0; }
+.message-thread { min-width: 0; font: 400 0.84rem/1.55 var(--sans); }
+.chat-heading { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; margin: 0 0 14px; font-size: 0.75rem; font-weight: 600; }
+.chat-heading span { font-size: 0.68rem; font-weight: 400; color: var(--ink2); }
+.chat-messages { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.chat-message { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; margin: 0; }
+.chat-avatar { width: 28px; height: 28px; border-radius: 50%; margin-top: 9px; }
+.chat-bubble { padding: 10px 13px 12px; border: 1px solid #e9eaed; border-radius: 3px 12px 12px; background: #f8f9fb; }
+.chat-bubble p { margin: 0; }
+.chat-bubble .chat-author { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; margin: 0 0 4px; font-size: 0.74rem; font-weight: 600; }
+.chat-status { font-family: "IBM Plex Mono", monospace; font-size: 0.65rem; font-weight: 400; color: var(--ink2); }
+.evidence-pair .camera-labels { top: 8px; left: 8px; right: 8px; }
+.evidence-pair .playback-badge { top: 8px; }
+.evidence-pair .camera-labels span, .evidence-pair .playback-badge { font-size: 0.66rem; padding: 4px 7px; }
+@media (max-width: 760px) {
+  .behaviour > .evidence-pair { grid-column: content; }
+  .evidence-pair { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .evidence-pair > .experiment-media { position: static; }
+  .message-thread { font-size: 0.9rem; }
+}
+
+.evidence-pair > .round-heading { grid-column: 1 / -1; font-size: 0.86rem; font-weight: 600; margin: 0; }

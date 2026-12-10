@@ -1,6 +1,6 @@
 """Rebuild web media from the local experiment recordings (originals stay untouched)."""
 from pathlib import Path
-import json, subprocess, os, shutil
+import json, subprocess, os, shutil, sys
 ROOT = Path(__file__).resolve().parents[1]
 RAW = Path(os.environ.get('KLC_RECORDINGS', str(Path.home() / 'Downloads/klc-robot-recordings')))
 EDIT = Path(os.environ.get('KLC_EDIT', str(Path.home() / 'Movies/KLC-video-v1')))
@@ -36,11 +36,5 @@ for name,src,start,length,speed,still in specs:
     print(name+' ready',flush=True)
 poster(RAW/'exp 3, trial 1.MOV',240,'theft-before')
 poster(RAW/'exp 3, trial 1.MOV',294,'theft-after')
-for round_number in [1,2,3]:
-    src=EDIT/f'exports/exp 4, trial 2, round {round_number} - 70x cropped.mp4'
-    name=f'memory-round-{round_number}'
-    run(['-i',src,'-an','-vf','scale=960:-2,'+SDR,'-c:v','libx264','-preset','fast','-crf',25,'-pix_fmt','yuv420p','-map_metadata','-1',*COLOR,'-movflags','+faststart',OUT/(name+'.mp4')])
-    poster(src,1,name)
-    manifest.append(dict(file=name+'.mp4',source=src.name,speed=70,note='Previously prepared round excerpt; already cropped.'))
-    print(name+' ready',flush=True)
 (OUT/'sources.json').write_text(json.dumps(manifest,indent=2)+'\n')
+subprocess.run([sys.executable, str(ROOT/'scripts/prepare_memory_media.py')], check=True)

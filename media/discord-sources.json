@@ -58,5 +58,50 @@
       "y": 120
     },
     "note": "Original Discord screen recording. Independently timed; not synchronized to camera player."
+  },
+  {
+    "file": "discord-memory-round-1.mp4",
+    "source": "exp 4, trial 2.mov",
+    "source_start": 10,
+    "source_end": 405,
+    "speed": 1,
+    "audio": false,
+    "crop": {
+      "width": 884,
+      "height": 1568,
+      "x": 598,
+      "y": 120
+    },
+    "note": "Original Discord screen recording. Independently timed; not synchronized to camera player."
+  },
+  {
+    "file": "discord-memory-round-2.mp4",
+    "source": "exp 4, trial 2.mov",
+    "source_start": 420,
+    "source_end": 1240,
+    "speed": 1,
+    "audio": false,
+    "crop": {
+      "width": 884,
+      "height": 1568,
+      "x": 598,
+      "y": 120
+    },
+    "note": "Original Discord screen recording. Independently timed; not synchronized to camera player."
+  },
+  {
+    "file": "discord-memory-round-3.mp4",
+    "source": "exp 4, trial 2.mov",
+    "source_start": 1250,
+    "source_end": 1372.6,
+    "speed": 1,
+    "audio": false,
+    "crop": {
+      "width": 884,
+      "height": 1568,
+      "x": 598,
+      "y": 120
+    },
+    "note": "Original Discord screen recording. Independently timed; not synchronized to camera player."
   }
 ]

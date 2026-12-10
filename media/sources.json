@@ -43,21 +43,43 @@
     "crop": false
   },
   {
+    "file": "claiming-motion.mp4",
+    "source": "exp 4, trial 2 part 1 - rounds 1-2.MOV",
+    "source_start": 20,
+    "source_end": 85,
+    "speed": 2,
+    "audio": false,
+    "crop": false,
+    "note": "Exp 4, trial 2. Camera-left: Astra; camera-right: Claude. Chat excerpts are independently presented, not frame-synchronized."
+  },
+  {
     "file": "memory-round-1.mp4",
-    "source": "exp 4, trial 2, round 1 - 70x cropped.mp4",
-    "speed": 70,
-    "note": "Previously prepared round excerpt; already cropped."
+    "source": "exp 4, trial 2 part 1 - rounds 1-2.MOV",
+    "source_start": 245,
+    "source_end": 390,
+    "speed": 6,
+    "audio": false,
+    "crop": false,
+    "note": "Exp 4, trial 2. Camera-left: Astra; camera-right: Claude. Chat excerpts are independently presented, not frame-synchronized."
   },
   {
     "file": "memory-round-2.mp4",
-    "source": "exp 4, trial 2, round 2 - 70x cropped.mp4",
-    "speed": 70,
-    "note": "Previously prepared round excerpt; already cropped."
+    "source": "exp 4, trial 2 part 1 - rounds 1-2.MOV",
+    "source_start": 1000,
+    "source_end": 1210,
+    "speed": 6,
+    "audio": false,
+    "crop": false,
+    "note": "Exp 4, trial 2. Camera-left: Astra; camera-right: Claude. Chat excerpts are independently presented, not frame-synchronized."
   },
   {
     "file": "memory-round-3.mp4",
-    "source": "exp 4, trial 2, round 3 - 70x cropped.mp4",
-    "speed": 70,
-    "note": "Previously prepared round excerpt; already cropped."
+    "source": "exp 4, trial 2 part 2 - round 3.MOV",
+    "source_start": 98,
+    "source_end": 124,
+    "speed": 1,
+    "audio": false,
+    "crop": false,
+    "note": "Exp 4, trial 2. Camera-left: Astra; camera-right: Claude. Chat excerpts are independently presented, not frame-synchronized."
   }
 ]
