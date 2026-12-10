@@ -5,7 +5,7 @@ URLs, so they work under the GitHub Pages repository path. All players are
 click-to-play, with `preload="none"`; the page does not download videos
 up front or autoplay them.
 
-- `overview.mp4`: the edited overview, with its blank export tail removed.
+- `overview.mp4`: the full revised 77.8-second export, with audio, compressed for web playback.
 - `guarding`, `silent-building`, `refusal`, `block-theft`: camera excerpts matched
   to the four examples used in the edited video. The first four camera excerpts
   retain the original field of view. Camera-left/right labels are explicit
